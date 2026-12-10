@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+    <!-- SEO & Comprehensive Meta Tags -->
+    <title>Privacy Policy - Screenshot Flow</title>
+    <meta name="description" content="Official Privacy Policy for Screenshot Flow by Madhusudan Payra. Complete legal and technical disclosures on Zero-Internet architecture, MediaProjection screen capture, floating overlay privacy, and zero-telemetry local storage.">
+    <meta name="theme-color" content="#030712">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Madhusudan Payra">
+    <meta property="og:title" content="Privacy Policy - Screenshot Flow">
+    <meta property="og:description" content="Complete transparency regarding 100% offline screen capture, zero-internet air-gapped processing, local FileProvider storage, and zero tracking.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="icon.png">
+
+    <!-- Browser Tab Icon -->
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================
+           RESET & BASE
+        ===================================================== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #cbd5e1;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.7;
+        }
+        ::selection { background: #10b981; color: #fff; }
+
+        /* =====================================================
+           SCROLLBAR
+        ===================================================== */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+        /* =====================================================
+           UTILITY
+        ===================================================== */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        a { color: #34d399; text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #6ee7b7; }
+        code {
+            font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.25);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: 0.82em;
+            color: #a7f3d0;
+        }
+        strong { color: #e2e8f0; font-weight: 600; }
+
+        /* =====================================================
+           PROGRESS BAR
+        ===================================================== */
+        #progress-bar-track {
+            position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+            z-index: 200; background: #0f172a;
+        }
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+            width: 0%;
+            transition: width 0.15s ease-out;
+        }
+
+        /* =====================================================
+           GLOW BACKGROUND
+        ===================================================== */
+        .glow-bg {
+            position: fixed; inset: 0; pointer-events: none; z-index: -1;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(16,185,129,0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(6,182,212,0.1) 0%, transparent 40%),
+                #030712;
+        }
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(3,7,18,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+        }
+        .header-inner {
+            max-width: 900px; margin: 0 auto;
+            padding: 10px 20px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .header-brand { display: flex; align-items: center; gap: 10px; }
+        .header-icon {
+            width: 34px; height: 34px; border-radius: 10px;
+            overflow: hidden; border: 1px solid rgba(16,185,129,0.3);
+            background: #0f172a; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(16,185,129,0.2);
+        }
+        .header-icon img { width: 100%; height: 100%; object-fit: cover; }
+        .header-title {
+            font-size: 0.9rem; font-weight: 700;
+            color: #f1f5f9; letter-spacing: -0.02em;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            max-width: 220px;
+        }
+        .header-links { display: flex; align-items: center; gap: 12px; }
+        .header-link {
+            font-size: 0.78rem; font-weight: 500;
+            color: #94a3b8; transition: color 0.2s;
+            white-space: nowrap;
+        }
+        .header-link:hover { color: #34d399; }
+
+        /* =====================================================
+           CONTENT WRAPPER
+        ===================================================== */
+        .page-wrapper {
+            max-width: 900px; margin: 0 auto;
+            padding: 32px 20px 64px;
+        }
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+        .hero { text-align: center; margin-bottom: 40px; }
+        .hero-icon-wrap {
+            display: inline-block; padding: 6px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(16,185,129,0.3), rgba(6,182,212,0.3));
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(16,185,129,0.15);
+            margin-bottom: 16px;
+        }
+        .hero-icon-wrap img {
+            width: 72px; height: 72px; border-radius: 14px; object-fit: cover;
+            display: block;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800; letter-spacing: -0.04em;
+            background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 60%, #34d399 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px; line-height: 1.15;
+        }
+        .hero-sub {
+            color: #94a3b8; font-size: 0.95rem; max-width: 620px; margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 12px; border-radius: 999px;
+            font-size: 0.72rem; font-weight: 600;
+            border: 1px solid;
+        }
+        .badge-green { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.3); color: #86efac; }
+        .badge-cyan { background: rgba(6,182,212,0.12); border-color: rgba(6,182,212,0.3); color: #67e8f9; }
+        .badge-blue { background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.25); color: #93c5fd; }
+        .badge-purple { background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.25); color: #c4b5fd; }
+        .badge-amber { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.25); color: #fcd34d; }
+
+        .btn-play {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 18px; border-radius: 12px;
+            background: #0f172a; border: 1px solid #334155;
+            color: #e2e8f0; font-size: 0.82rem; font-weight: 600;
+            transition: all 0.2s; text-decoration: none;
+        }
+        .btn-play:hover {
+            border-color: rgba(16,185,129,0.5); background: #1e293b;
+            color: #f8fafc; transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(16,185,129,0.18);
+        }
+        .btn-play svg { color: #34d399; }
+
+        /* =====================================================
+           HIGHLIGHT GRID
+        ===================================================== */
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px; margin-bottom: 32px;
+        }
+        .highlight-card {
+            background: rgba(17,24,39,0.75);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px; padding: 18px;
+            backdrop-filter: blur(16px);
+        }
+        .highlight-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; margin-bottom: 10px; border: 1px solid;
+        }
+        .hi-green { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.25); }
+        .hi-cyan { background: rgba(6,182,212,0.12); border-color: rgba(6,182,212,0.25); }
+        .hi-blue { background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.2); }
+        .hi-purple { background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.2); }
+        .hi-red { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.2); }
+        .hi-amber { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.2); }
+        .highlight-card h3 { font-size: 0.85rem; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; }
+        .highlight-card p { font-size: 0.75rem; color: #94a3b8; line-height: 1.5; }
+
+        /* =====================================================
+           SUB-NAV
+        ===================================================== */
+        .subnav {
+            position: sticky; top: 55px; z-index: 90;
+            background: rgba(3,7,18,0.95);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin: 0 -20px 32px;
+            padding: 10px 20px;
+        }
+        .subnav-inner {
+            display: flex; overflow-x: auto; gap: 8px;
+            align-items: center; padding-bottom: 2px;
+        }
+        .subnav-inner::-webkit-scrollbar { display: none; }
+        .subnav-inner { -ms-overflow-style: none; scrollbar-width: none; }
+        .nav-pill {
+            flex-shrink: 0;
+            padding: 5px 14px; border-radius: 999px;
+            font-size: 0.72rem; font-weight: 600;
+            color: #94a3b8;
+            background: rgba(30,41,59,0.6);
+            border: 1px solid rgba(255,255,255,0.07);
+            text-decoration: none; white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .nav-pill:hover {
+            background: rgba(16,185,129,0.18);
+            color: #86efac; border-color: rgba(16,185,129,0.35);
+        }
+
+        /* =====================================================
+           DATA SAFETY TABLE
+        ===================================================== */
+        .data-table-wrap { overflow-x: auto; border-radius: 12px; margin-top: 12px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+        thead { background: rgba(16,185,129,0.14); }
+        th {
+            padding: 10px 14px; text-align: left;
+            color: #86efac; font-weight: 700; font-size: 0.72rem;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            border-bottom: 1px solid rgba(16,185,129,0.25);
+            white-space: nowrap;
+        }
+        td { padding: 9px 14px; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(30,41,59,0.35); }
+        .tag {
+            display: inline-block; padding: 2px 8px; border-radius: 6px;
+            font-size: 0.67rem; font-weight: 700;
+        }
+        .tag-none { background: rgba(16,185,129,0.15); color: #86efac; border: 1px solid rgba(16,185,129,0.3); }
+
+        /* =====================================================
+           POLICY SECTIONS
+        ===================================================== */
+        .policy-section { scroll-margin-top: 120px; }
+        .section-card {
+            background: rgba(17,24,39,0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 20px; padding: 28px 28px 28px 36px;
+            margin-bottom: 16px; position: relative; overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+        }
+        .section-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, #10b981, #06b6d4);
+        }
+        .section-card.blue-accent::before { background: linear-gradient(180deg, #3b82f6, #6366f1); }
+        .section-card.purple-accent::before { background: linear-gradient(180deg, #a855f7, #ec4899); }
+        .section-num {
+            display: inline-flex; align-items: center;
+            font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em;
+            color: #34d399; text-transform: uppercase;
+            background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.25);
+            padding: 2px 8px; border-radius: 6px; margin-right: 10px;
+        }
+        .section-title {
+            display: flex; align-items: center; flex-wrap: wrap;
+            font-size: clamp(1rem, 3vw, 1.3rem); font-weight: 700;
+            color: #f1f5f9; margin-bottom: 16px; line-height: 1.3;
+        }
+        .section-body { color: #94a3b8; font-size: 0.88rem; line-height: 1.8; }
+        .section-body p { margin-bottom: 12px; }
+        .section-body p:last-child { margin-bottom: 0; }
+        .section-body h3 {
+            font-size: 0.9rem; font-weight: 700; color: #86efac;
+            margin: 16px 0 8px;
+        }
+        .section-body ul {
+            list-style: none; padding: 0; margin: 8px 0 12px;
+        }
+        .section-body ul li {
+            padding: 4px 0 4px 20px; position: relative; font-size: 0.83rem;
+        }
+        .section-body ul li::before {
+            content: '📸'; position: absolute; left: 0; font-size: 0.65rem; top: 6px;
+        }
+        .section-body ol { padding-left: 20px; margin: 8px 0 12px; }
+        .section-body ol li { font-size: 0.83rem; padding: 3px 0; }
+
+        /* Callout boxes */
+        .callout {
+            border-radius: 12px; padding: 14px 16px;
+            font-size: 0.82rem; line-height: 1.6; margin: 14px 0;
+        }
+        .callout-green { background: rgba(16,185,129,0.09); border: 1px solid rgba(16,185,129,0.25); color: #bbf7d0; }
+        .callout-blue { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2); color: #bfdbfe; }
+
+        /* Inner card */
+        .inner-card {
+            background: rgba(30,41,59,0.4); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px; padding: 14px 16px; margin: 10px 0;
+            transition: all 0.3s;
+        }
+        .inner-card:hover {
+            border-color: rgba(16,185,129,0.35);
+            background: rgba(30,41,59,0.65);
+            box-shadow: 0 4px 20px rgba(16,185,129,0.08);
+        }
+        .inner-card h4 { font-size: 0.82rem; font-weight: 700; color: #86efac; margin-bottom: 4px; }
+        .inner-card p { font-size: 0.78rem; color: #94a3b8; margin: 0; line-height: 1.55; }
+
+        /* Permission grid */
+        .perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 12px 0; }
+
+        /* =====================================================
+           CONTACT SECTION & DEVELOPER CARD UI
+        ===================================================== */
+        .dev-card {
+            background: rgba(30,41,59,0.45);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dev-card:hover {
+            border-color: rgba(16,185,129,0.4);
+            background: rgba(30,41,59,0.7);
+            box-shadow: 0 12px 30px -10px rgba(16,185,129,0.2);
+        }
+        .dev-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(16,185,129,0.35);
+        }
+        .dev-name { font-size: 0.95rem; font-weight: 700; color: #f1f5f9; margin-bottom: 2px; }
+        .dev-role { font-size: 0.8rem; color: #94a3b8; margin-bottom: 2px; }
+        .dev-location { font-size: 0.78rem; color: #34d399; font-weight: 500; margin: 0; }
+        .contact-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+            margin-bottom: 16px;
+        }
+        .btn-support-gradient {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 22px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #059669, #0284c7);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 18px rgba(5,150,105,0.3);
+            transition: all 0.2s ease;
+        }
+        .btn-support-gradient:hover {
+            background: linear-gradient(135deg, #10b981, #0ea5e9);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(5,150,105,0.45);
+        }
+        .btn-copy-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 14px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-copy-action:hover {
+            background: #1e293b;
+            color: #ffffff;
+            border-color: #475569;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+        footer {
+            margin-top: 48px; padding: 32px 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+        }
+        .footer-links {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            justify-content: center; margin-bottom: 20px;
+        }
+        .footer-link {
+            font-size: 0.75rem; color: #475569;
+            padding: 4px 12px; border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(15,23,42,0.5);
+            transition: all 0.2s;
+        }
+        .footer-link:hover { color: #34d399; border-color: rgba(16,185,129,0.35); }
+        .footer-last-updated {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 12px; border-radius: 999px;
+            background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);
+            color: #34d399; font-size: 0.72rem; font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .footer-copy { font-size: 0.78rem; color: #475569; margin-bottom: 6px; }
+        .footer-trademark { font-size: 0.7rem; color: #334155; max-width: 480px; margin: 0 auto 8px; }
+        .footer-love { font-size: 0.82rem; color: #64748b; font-weight: 600; padding-top: 4px; }
+
+        /* =====================================================
+           SCROLL TO TOP
+        ===================================================== */
+        #scrollTopBtn {
+            position: fixed; bottom: 24px; right: 24px;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(5,150,105,0.9); color: #fff;
+            border: 1px solid rgba(52,211,153,0.3);
+            box-shadow: 0 4px 16px rgba(5,150,105,0.35);
+            cursor: pointer; z-index: 150;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: translateY(16px); pointer-events: none;
+            transition: all 0.3s;
+        }
+        #scrollTopBtn.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+        #scrollTopBtn:hover { background: #059669; transform: translateY(-2px); }
+
+        @media (max-width: 640px) {
+            .page-wrapper { padding: 20px 16px 48px; }
+            .section-card { padding: 22px 18px 22px 28px; border-radius: 16px; }
+            .subnav { margin: 0 -16px 24px; padding: 8px 16px; }
+            .header-title { max-width: 160px; font-size: 0.82rem; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div id="progress-bar-track" aria-hidden="true"><div id="progress-bar"></div></div>
+
+    <!-- Glow background -->
+    <div class="glow-bg" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="header-icon">
+                    <img src="icon.png" alt="Screenshot Flow App Icon" onerror="this.onerror=null;this.parentNode.innerHTML='📸'">
+                </div>
+                <span class="header-title">Screenshot Flow</span>
+            </div>
+            <div class="header-links">
+                <a href="#data-safety" class="header-link">Data Safety</a>
+                <a href="#zero-internet" class="header-link">Zero-Internet</a>
+                <a href="terms-of-use.html" class="header-link">Terms of Use &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-wrapper">
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="hero-icon-wrap">
+                <img src="icon.png" alt="Screenshot Flow Icon" onerror="this.onerror=null;this.parentNode.innerHTML='📸'">
+            </div>
+            <h1>Privacy Policy</h1>
+            <p class="hero-sub">Complete legal and architectural disclosures for <strong>Screenshot Flow&trade;</strong> (Package: <code>com.m.payra.screenshot.guide.app</code>).</p>
+
+            <div class="badge-row">
+                <span class="badge badge-green">🚫 NO INTERNET Permission (Air-Gapped)</span>
+                <span class="badge badge-cyan">📸 100% On-Device Screen Capture</span>
+                <span class="badge badge-blue">🪟 Local Floating Overlay</span>
+                <span class="badge badge-purple">🚫 Zero Ads &amp; Zero Trackers</span>
+                <span class="badge badge-amber">🇮🇳 India DPDP Act &amp; GDPR Ready</span>
+            </div>
+
+            <a href="https://play.google.com/store/apps/details?id=com.m.payra.screenshot.guide.app"
+               target="_blank" rel="noopener noreferrer" class="btn-play" aria-label="Get Screenshot Flow on Google Play">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L18.81,13.12C19.86,12.55 19.86,11.45 18.81,10.88L16.81,8.88L14.81,10.88L14.81,13.12L16.81,15.12M13.69,12L15.39,8.81L13.69,12M13.69,12L15.39,15.19L3.84,21.85L13.69,12Z"/>
+                </svg>
+                Get it on Google Play
+                <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+        </div>
+
+        <!-- HIGHLIGHT GRID -->
+        <div class="highlight-grid">
+            <div class="highlight-card">
+                <div class="highlight-icon hi-green">🚫</div>
+                <h3>Air-Gapped by Design</h3>
+                <p>Screenshot Flow omits the Android <code>INTERNET</code> permission. The app is physically incapable of uploading screenshots or data to external servers.</p>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-icon hi-cyan">📸</div>
+                <h3>On-Demand Screen Capture</h3>
+                <p>Screen capture via Android MediaProjection only runs when you explicitly grant permission and tap capture.</p>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-icon hi-blue">🪟</div>
+                <h3>Floating Guide Overlay</h3>
+                <p>The floating overlay only renders your capture controls and step-by-step guides; it never reads or logs underlying app content.</p>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-icon hi-purple">🚫</div>
+                <h3>Zero Ad Networks &amp; Trackers</h3>
+                <p>No AdMob, Meta, Unity, or Firebase tracking SDKs. No analytics beacons, no tracking pixels, and zero behavioral profiling.</p>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-icon hi-amber">💾</div>
+                <h3>Local-Only Storage</h3>
+                <p>Captured screenshots and guides are saved strictly on your device via <code>FileProvider</code> and deleted whenever you choose.</p>
+            </div>
+        </div>
+
+        <!-- SUB-NAV -->
+        <nav class="subnav" aria-label="Privacy policy sections">
+            <div class="subnav-inner">
+                <a href="#data-safety" class="nav-pill">Data Safety</a>
+                <a href="#intro" class="nav-pill">Introduction</a>
+                <a href="#zero-internet" class="nav-pill">Zero-Internet</a>
+                <a href="#screen-capture" class="nav-pill">Screen Capture</a>
+                <a href="#permissions" class="nav-pill">Permissions</a>
+                <a href="#overlay" class="nav-pill">Floating Overlay</a>
+                <a href="#local-storage" class="nav-pill">Local Storage</a>
+                <a href="#third-parties" class="nav-pill">Third Parties</a>
+                <a href="#children" class="nav-pill">Children (COPPA)</a>
+                <a href="#global-rights" class="nav-pill">Global Rights</a>
+                <a href="#contact" class="nav-pill">Contact</a>
+            </div>
+        </nav>
+
+        <!-- MAIN SECTIONS -->
+        <main>
+
+            <!-- SECTION 00: DATA SAFETY MATRIX -->
+            <section id="data-safety" class="policy-section section-card">
+                <h2 class="section-title"><span class="section-num">00</span>Google Play Data Safety Matrix</h2>
+                <div class="section-body">
+                    <p>In strict compliance with Google Play's User Data policy, the table below provides a transparent audit of all data types processed by <strong>Screenshot Flow</strong>:</p>
+
+                    <div class="data-table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data Category</th>
+                                    <th>Data Type</th>
+                                    <th>Collected Remotely?</th>
+                                    <th>Shared Externally?</th>
+                                    <th>Purpose &amp; Handling</th>
+                                    <th>Deletable?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Photos &amp; Screenshots</td>
+                                    <td>User-initiated screen captures and annotated guide images</td>
+                                    <td><span class="tag tag-none">NO (0% Remote)</span></td>
+                                    <td><span class="tag tag-none">Never Shared</span></td>
+                                    <td>Core screenshot capture, step-by-step guide creation, and local viewing</td>
+                                    <td>Yes (in-app delete)</td>
+                                </tr>
+                                <tr>
+                                    <td>Device or Other Identifiers</td>
+                                    <td>Advertising ID (GAID), IMEI, MAC address, SSAID</td>
+                                    <td><span class="tag tag-none">NOT COLLECTED</span></td>
+                                    <td><span class="tag tag-none">Never Shared</span></td>
+                                    <td>Screenshot Flow does not read hardware serials or tracking IDs</td>
+                                    <td>N/A</td>
+                                </tr>
+                                <tr>
+                                    <td>App Diagnostics &amp; Crash Logs</td>
+                                    <td>Stack traces, app performance metrics</td>
+                                    <td><span class="tag tag-none">NO (0% Remote)</span></td>
+                                    <td><span class="tag tag-none">Never Shared</span></td>
+                                    <td>Zero remote crash reporting SDKs deployed. Errors remain in local logcat only.</td>
+                                    <td>N/A</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="callout callout-green" style="margin-top:14px;">
+                        <strong>🛡️ The Air-Gap Guarantee:</strong> Because <code>android.permission.INTERNET</code> is completely omitted from our <code>AndroidManifest.xml</code>, the Android OS enforces a physical sandbox boundary preventing any outbound network traffic. Your screenshots cannot leave your device unless you explicitly share them.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 01: INTRODUCTION -->
+            <section id="intro" class="policy-section section-card">
+                <h2 class="section-title"><span class="section-num">01</span>Introduction &amp; Philosophy</h2>
+                <div class="section-body">
+                    <p>Welcome to <strong>Screenshot Flow</strong> ("Application", "we", "our", or "us"), an offline, privacy-first screenshot capture and visual guide utility developed by <strong>Madhusudan Payra</strong>.</p>
+                    <p>Screenshots often contain sensitive personal information, private conversations, or confidential workflows. Screenshot Flow is engineered to operate 100% locally on your Android device without cloud uploads, accounts, or telemetry.</p>
+                    <div class="callout callout-blue">
+                        <strong>Developer Identity &amp; Contact:</strong> Published and maintained by Madhusudan Payra, India. For all privacy inquiries, contact: <a href="mailto:m.payra859appsupport@gmail.com">m.payra859appsupport@gmail.com</a>.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 02: ZERO-INTERNET ARCHITECTURE -->
+            <section id="zero-internet" class="policy-section section-card">
+                <h2 class="section-title"><span class="section-num">02</span>Zero-Internet &amp; Zero-Telemetry Architecture</h2>
+                <div class="section-body">
+                    <p>Screenshot Flow is built with a strictly verified, air-gapped security model:</p>
+                    <ul>
+                        <li><strong>No <code>INTERNET</code> Permission Declared:</strong> The app's manifest deliberately omits <code>android.permission.INTERNET</code>. The Android operating system blocks any network socket connections from this package.</li>
+                        <li><strong>Zero Analytics &amp; Zero Crash SDKs:</strong> We do not integrate Firebase Analytics, Crashlytics, Mixpanel, or any third-party telemetry tools.</li>
+                        <li><strong>No Cloud Servers:</strong> We do not operate remote databases, API gateways, or user accounts.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION 03: SCREEN CAPTURE & MEDIA PROJECTION -->
+            <section id="screen-capture" class="policy-section section-card blue-accent">
+                <h2 class="section-title"><span class="section-num">03</span>Screen Capture &amp; MediaProjection Disclosure</h2>
+                <div class="section-body">
+                    <p>Screenshot Flow uses Android's official <code>MediaProjection</code> API via <code>ScreenCaptureService</code> (a foreground service of type <code>mediaProjection</code>) to capture your screen.</p>
+                    <ul>
+                        <li><strong>Explicit User Consent:</strong> Android requires you to explicitly confirm screen capture via a system dialog before any frame can be captured.</li>
+                        <li><strong>On-Demand Only:</strong> Screen capture only occurs when you actively trigger it. The app does not silently record your screen in the background.</li>
+                        <li><strong>Visible Notification:</strong> While the capture service is active, Android displays a persistent system notification so you are always aware and can stop it at any time.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION 04: PERMISSIONS BREAKDOWN -->
+            <section id="permissions" class="policy-section section-card">
+                <h2 class="section-title"><span class="section-num">04</span>Detailed Android System Permissions</h2>
+                <div class="section-body">
+                    <p>Every permission declared in Screenshot Flow is strictly scoped to local screen capture and guide creation:</p>
+
+                    <div class="perm-grid">
+                        <div class="inner-card">
+                            <h4>FOREGROUND_SERVICE &amp; FOREGROUND_SERVICE_MEDIA_PROJECTION</h4>
+                            <p>Required by Android to run <code>ScreenCaptureService</code> reliably while capturing screenshots on demand.</p>
+                        </div>
+                        <div class="inner-card">
+                            <h4>SYSTEM_ALERT_WINDOW</h4>
+                            <p>Powers the floating capture button and step-by-step guide overlay over other apps so you can take screenshots without switching screens.</p>
+                        </div>
+                        <div class="inner-card">
+                            <h4>POST_NOTIFICATIONS</h4>
+                            <p>Displays the active screen-capture service notification and quick-action controls on Android 13+ (API 33+).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 05: FLOATING OVERLAY -->
+            <section id="overlay" class="policy-section section-card">
+                <h2 class="section-title"><span class="section-num">05</span>Floating Overlay Privacy</h2>
+                <div class="section-body">
+                    <p>When enabled, the floating overlay displays compact capture controls on your screen.</p>
+                    <div class="callout callout-green">
+                        <strong>Zero Background Inspection:</strong> The overlay view handles only its own touch inputs. It does not read keystrokes, inspect underlying app views, or collect text from other applications.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 06: LOCAL STORAGE & FILEPROVIDER -->
+            <section id="local-storage" class="policy-section section-card">
+                <h2 class="section-title"><span class="section-num">06</span>Local Storage &amp; User-Initiated Sharing</h2>
+                <div class="section-body">
+                    <p>All captured screenshots and guides are stored locally on your device:</p>
+                    <ul>
+                        <li><strong>App-Private &amp; Local Storage:</strong> Images are saved locally on your device. You can view, organize, or delete them at any time.</li>
+                        <li><strong>Secure <code>FileProvider</code> Sharing:</strong> When you choose to export or share a screenshot/guide with another app, Screenshot Flow uses Android's <code>FileProvider</code> to grant temporary, scoped read access only to the specific file you selected.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION 07: ZERO THIRD PARTIES -->
+            <section id="third-parties" class="policy-section section-card">
+                <h2 class="section-title"><span class="section-num">07</span>Third Parties, Ad Networks &amp; Sub-Processors</h2>
+                <div class="section-body">
+                    <div class="callout callout-green">
+                        <strong>Zero Third-Party SDK Integrations:</strong> Screenshot Flow contains <strong>NO</strong> advertising networks (No Google AdMob, No Meta Audience Network, No Unity Ads), <strong>NO</strong> commercial trackers, and <strong>NO</strong> third-party analytics SDKs.
+                    </div>
+                    <p>Your data is never sold, leased, rented, or shared with data brokers or external partners.</p>
+                </div>
+            </section>
+
+            <!-- SECTION 08: CHILDREN'S PRIVACY -->
+            <section id="children" class="policy-section section-card">
+                <h2 class="section-title"><span class="section-num">08</span>Children's Privacy (COPPA &amp; GDPR Art. 8)</h2>
+                <div class="section-body">
+                    <p>Screenshot Flow is a general-utility tool not directed at children under the age of 13 (or under 16 in certain EU member states). Because the app collects zero personal data, maintains no user accounts, and has no internet access, no personal information from children is ever collected or stored.</p>
+                </div>
+            </section>
+
+            <!-- SECTION 09: GLOBAL RIGHTS -->
+            <section id="global-rights" class="policy-section section-card purple-accent">
+                <h2 class="section-title"><span class="section-num">09</span>Statutory Privacy Rights (DPDP Act, GDPR &amp; CCPA/CPRA)</h2>
+                <div class="section-body">
+                    <p>Screenshot Flow complies with international data privacy frameworks:</p>
+                    <ul>
+                        <li><strong>Digital Personal Data Protection Act (DPDP Act, India 2023):</strong> You maintain absolute sovereignty over your screenshots and guides. All processing occurs locally on your hardware.</li>
+                        <li><strong>EU / UK GDPR:</strong> Because all data is stored on-device, your rights of Access, Rectification, and Erasure are executable directly by you within the app.</li>
+                        <li><strong>California CCPA / CPRA:</strong> We do not "sell" or "share" personal information.</li>
+                    </ul>
+
+                    <h3>How to Delete Your Data</h3>
+                    <ol>
+                        <li>In-app: Delete individual screenshots or guides directly.</li>
+                        <li>System settings: Go to <strong>Settings → Apps → Screenshot Flow → Storage → Clear Data</strong>.</li>
+                        <li>Uninstalling the app immediately removes all app-private files.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- SECTION 10: CONTACT -->
+            <section id="contact" class="policy-section section-card" style="border: 2px solid rgba(16,185,129,0.35);">
+                <h2 class="section-title"><span class="section-num">10</span>Developer &amp; Legal Contact</h2>
+                <div class="section-body">
+                    <p>For questions, technical feedback, or privacy inquiries, contact the developer directly:</p>
+
+                    <!-- Developer Card -->
+                    <div class="dev-card">
+                        <div class="dev-avatar">M</div>
+                        <div>
+                            <p class="dev-name">Madhusudan Payra</p>
+                            <p class="dev-role">Independent Developer &amp; Author &mdash; Screenshot Flow&trade;</p>
+                            <p class="dev-location">📍 India</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="contact-btn-group">
+                        <a id="contactSupportBtn" href="#" onclick="openSupportEmail(event)" class="btn-support-gradient" aria-label="Send email inquiry">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Contact Support</span>
+                        </a>
+                        <button onclick="copyEmail()" class="btn-copy-action" type="button" aria-label="Copy email address to clipboard">
+                            <span id="copyBtnText">Copy Email Address</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-last-updated">
+                🕒 Last Updated: December 2026
+            </div>
+
+            <div class="footer-links">
+                <a href="https://play.google.com/store/apps/details?id=com.m.payra.screenshot.guide.app" target="_blank" rel="noopener noreferrer" class="footer-link">📱 Google Play</a>
+                <a href="#data-safety" class="footer-link">🛡️ Data Safety</a>
+                <a href="terms-of-use.html" class="footer-link">📜 Terms of Use</a>
+                <a href="#contact" class="footer-link">✉️ Contact Developer</a>
+            </div>
+
+            <p class="footer-copy">
+                &copy; 2026 <a href="https://play.google.com/store/apps/details?id=com.m.payra.screenshot.guide.app" target="_blank" rel="noopener noreferrer">Screenshot Flow&trade;</a>. Developed by Madhusudan Payra.
+            </p>
+            <p class="footer-trademark">
+                Screenshot Flow&trade; is an independent offline utility designed for total privacy.
+            </p>
+            <p class="footer-love">❤️ from Madhusudan Payra</p>
+        </footer>
+
+    </div><!-- /page-wrapper -->
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top of page" type="button">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function () {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('progress-bar').style.width = ((scrollTop / scrollHeight) * 100) + '%';
+
+            const btn = document.getElementById('scrollTopBtn');
+            if (scrollTop > 400) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        });
+
+        // Email support handler with diagnostic auto-fill
+        function openSupportEmail(event) {
+            event.preventDefault();
+
+            const ua = navigator.userAgent;
+            let androidVersion = "Android";
+            let deviceModel = "Android Device";
+
+            if (/Android/i.test(ua)) {
+                const matchVer = ua.match(/Android\s([0-9\.]+)/);
+                if (matchVer) androidVersion = "Android " + matchVer[1];
+                const matchModel = ua.match(/;\s?([^;]+)\sBuild\//);
+                if (matchModel) deviceModel = matchModel[1];
+            }
+
+            const subject = "Privacy & Technical Inquiry - Screenshot Flow";
+            const body =
+`Hello Madhusudan,
+
+[Describe your inquiry or privacy question here]
+
+----------------------------------------
+SYSTEM DIAGNOSTICS
+Device Model: ${deviceModel}
+Android Version: ${androidVersion}
+App Version: Screenshot Flow v1.0 (com.m.payra.screenshot.guide.app)
+Inquiry Type: [ ] Data Safety   [ ] Offline Verification   [ ] Permission Inquiry   [ ] Other
+----------------------------------------`;
+
+            const mailtoUrl = `mailto:m.payra859appsupport@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoUrl;
+        }
+
+        // Copy email
+        function copyEmail() {
+            const email = 'm.payra859appsupport@gmail.com';
+            const btn = document.getElementById('copyBtnText');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(function () {
+                    btn.textContent = 'Copied! ✓';
+                    setTimeout(function () { btn.textContent = 'Copy Email Address'; }, 3000);
+                });
+            } else {
+                const el = document.createElement('textarea');
+                el.value = email;
+                el.style.position = 'fixed';
+                el.style.opacity = '0';
+                document.body.appendChild(el);
+                el.focus();
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                btn.textContent = 'Copied! ✓';
+                setTimeout(function () { btn.textContent = 'Copy Email Address'; }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
